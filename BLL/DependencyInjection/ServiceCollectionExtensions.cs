@@ -11,6 +11,8 @@ public static class ServiceCollectionExtensions
     {
         services.AddQueueGoDataAccess(connectionString);
 
+        services.AddBusinessManagement();
+
         return services;
     }
 }

@@ -1,0 +1,56 @@
+@model QueueGo.DAL.Models.Business
+
+@{
+    ViewData["Title"] = "Business Details";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">@Model.Name</h3>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-3">Business Name</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Business Type</dt>
+                <dd class="col-sm-9">@Model.BusinessType</dd>
+
+                <dt class="col-sm-3">Description</dt>
+                <dd class="col-sm-9">@Model.Description</dd>
+
+                <dt class="col-sm-3">Approval Status</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-success">
+                        @Model.ApprovalStatus
+                    </span>
+                </dd>
+
+                <dt class="col-sm-3">Created At</dt>
+                <dd class="col-sm-9">
+                    @Model.CreatedAt.ToString("dd MMM yyyy")
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <div class="card-footer">
+
+            <a asp-controller="Business"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Back to Businesses
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
