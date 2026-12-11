@@ -1,0 +1,50 @@
+@model List<QueueGo.BLL.DTOs.QueueSessionListItemDto>
+@{
+    ViewData["Title"] = "Queue Sessions";
+    var status = ViewBag.Status as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Queue Sessions</h1>
+    <a class="btn btn-primary" asp-action="Create">New session</a>
+</div>
+
+<partial name="_QueueMessages" />
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="status" class="form-select" onchange="this.form.submit()">
+            <option value="" selected="@(string.IsNullOrEmpty(status))">All</option>
+            <option value="Open" selected="@(status == "Open")">Open</option>
+            <option value="Closed" selected="@(status == "Closed")">Closed</option>
+        </select>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No queue sessions found.</p>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr><th>Business</th><th>Branch</th><th>Service</th><th>Date</th><th>Start</th><th>Waiting</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.BusinessName</td>
+                <td>@s.BranchName</td>
+                <td>@s.ServiceName</td>
+                <td>@s.SessionDate.ToString("yyyy-MM-dd")</td>
+                <td>@s.StartTime.ToString(@"hh\:mm")</td>
+                <td>@s.WaitingCount / @s.TotalTickets</td>
+                <td><span class="badge @(s.Status == "Open" ? "bg-success" : "bg-secondary")">@s.Status</span></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@s.QueueSessionId">Open</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

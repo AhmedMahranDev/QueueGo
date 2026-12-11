@@ -1,0 +1,37 @@
+@model QueueGo.ViewModels.CreateQueueSessionViewModel
+@{
+    ViewData["Title"] = "New Queue Session";
+}
+
+<h1 class="h3 mb-3">New Queue Session</h1>
+
+<form asp-action="Create" method="post" style="max-width:520px">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="ServiceId" class="form-label"></label>
+        <select asp-for="ServiceId" asp-items="Model.Services" class="form-select">
+            <option value="">-- choose a service --</option>
+        </select>
+        <span asp-validation-for="ServiceId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SessionDate" class="form-label"></label>
+        <input asp-for="SessionDate" type="date" class="form-control" />
+        <span asp-validation-for="SessionDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StartTime" class="form-label"></label>
+        <input asp-for="StartTime" type="time" class="form-control" />
+        <span asp-validation-for="StartTime" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a class="btn btn-link" asp-action="Index">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
