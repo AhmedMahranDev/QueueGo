@@ -1,0 +1,101 @@
+﻿@model QueueGo.BLL.DTOs.BusinessReviewsSummaryDto
+
+@{
+    ViewData["Title"] = "Business Reviews";
+    int businessId = Model?.BusinessId > 0 ? Model.BusinessId : 1;
+}
+
+<div class="container mt-4">
+    <h2>Business Reviews & Ratings</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <form method="get" asp-action="Index" class="row g-2 mb-4">
+        <div class="col-auto">
+            <label class="col-form-label fw-bold">Business ID:</label>
+        </div>
+        <div class="col-auto">
+            <input type="number" name="businessId" value="@businessId" min="1" class="form-control" required />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Load Reviews</button>
+        </div>
+    </form>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="text-muted">Average Rating</h6>
+                    <h3 class="fw-bold">@(Model?.AverageRating.ToString("0.0") ?? "0.0") / 5.0</h3>
+                    <small class="text-muted">Total Reviews: @(Model?.TotalReviews ?? 0)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header fw-bold">Submit a Review</div>
+        <div class="card-body">
+            <form method="post" asp-action="Create" class="row g-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="BusinessId" value="@businessId" />
+
+                <div class="col-md-3">
+                    <label class="form-label">User ID</label>
+                    <input type="number" name="UserId" min="1" class="form-control" required />
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Rating (1 - 5)</label>
+                    <select name="Rating" class="form-select" required>
+                        <option value="">Select...</option>
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="3">3 - Good</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="1">1 - Poor</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Comment</label>
+                    <input type="text" name="Comment" maxlength="2000" class="form-control" required />
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success">Submit Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <h4>Reviews List</h4>
+    @if (Model?.Reviews != null && Model.Reviews.Any())
+    {
+        foreach (var rev in Model.Reviews)
+        {
+            <div class="card mb-2">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <strong>@rev.ReviewerName</strong>
+                        <span class="badge bg-warning text-dark">Rating: @rev.Rating / 5</span>
+                    </div>
+                    <p class="mt-2 mb-1">@rev.Comment</p>
+                    <small class="text-muted">@rev.CreatedAt.ToString("yyyy-MM-dd HH:mm")</small>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-light border text-muted">No reviews yet for this business.</div>
+    }
+</div>

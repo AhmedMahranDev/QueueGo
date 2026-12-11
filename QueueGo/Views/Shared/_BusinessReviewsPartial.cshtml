@@ -1,0 +1,41 @@
+﻿@model QueueGo.BLL.DTOs.BusinessReviewsSummaryDto
+
+<div class="mt-4 border-top pt-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Reviews &amp; Ratings</h4>
+        <div>
+            <span class="badge bg-warning text-dark fs-6">
+                @Model.AverageRating.ToString("0.0") / 5.0
+            </span>
+            <small class="text-muted ms-1">(@Model.TotalReviews reviews)</small>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <a asp-controller="Reviews" asp-action="Index" asp-route-businessId="@Model.BusinessId"
+           class="btn btn-sm btn-outline-primary">
+            Add / View All Reviews
+        </a>
+    </div>
+
+    @if (Model.Reviews != null && Model.Reviews.Any())
+    {
+        foreach (var rev in Model.Reviews.Take(5))
+        {
+            <div class="card mb-2">
+                <div class="card-body py-2">
+                    <div class="d-flex justify-content-between">
+                        <strong>@rev.ReviewerName</strong>
+                        <span class="text-warning fw-bold">@rev.Rating / 5</span>
+                    </div>
+                    <p class="mb-1 small">@rev.Comment</p>
+                    <small class="text-muted">@rev.CreatedAt.ToString("yyyy-MM-dd")</small>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p class="text-muted small">No reviews yet for this business.</p>
+    }
+</div>
