@@ -1,0 +1,91 @@
+﻿@model IEnumerable<QueueGo.DAL.Models.UserRole>
+
+@{
+    ViewData["Title"] = "User Roles Management";
+    int selectedUserId = ViewBag.SelectedUserId ?? 1;
+}
+
+<div class="container mt-4">
+    <h2>User Roles Management</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <form method="get" asp-action="Index" class="row g-2 mb-4">
+        <div class="col-auto">
+            <label class="col-form-label fw-bold">User ID:</label>
+        </div>
+        <div class="col-auto">
+            <input type="number" name="userId" value="@selectedUserId" min="1" class="form-control" required />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Load Roles</button>
+        </div>
+    </form>
+
+    <div class="card mb-4">
+        <div class="card-header fw-bold">Assign Role to User</div>
+        <div class="card-body">
+            <form method="post" asp-action="Assign" class="row g-3">
+                @Html.AntiForgeryToken()
+                <div class="col-md-4">
+                    <label class="form-label">User ID</label>
+                    <input type="number" name="UserId" value="@selectedUserId" min="1" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Role ID</label>
+                    <input type="number" name="RoleId" min="1" class="form-control" required />
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-success w-100">Assign Role</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <h4>Assigned Roles (User #@selectedUserId)</h4>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Role ID</th>
+                <th>Role Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.RoleId</td>
+                        <td>@(item.Role?.ToString() ?? $"Role #{item.RoleId}")</td>
+                        <td>
+                            <form method="post" asp-action="Remove" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="userId" value="@item.UserId" />
+                                <input type="hidden" name="roleId" value="@item.RoleId" />
+                                <button type="submit" class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Remove this role from user?');">
+                                    Remove
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3" class="text-center text-muted">No roles assigned to this user.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
