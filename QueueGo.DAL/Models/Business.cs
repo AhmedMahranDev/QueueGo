@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.ViewEngines;
-
-namespace QueueGo.Models
+namespace QueueGo.DAL.Models
 {
     public class Business
     {
@@ -28,4 +26,3 @@ namespace QueueGo.Models
             = new List<Review>();
     }
 }
-

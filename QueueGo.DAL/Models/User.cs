@@ -1,7 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.ViewEngines;
-using System.Net.Sockets;
-
-namespace QueueGo.Models
+namespace QueueGo.DAL.Models
 {
     public class User
     {

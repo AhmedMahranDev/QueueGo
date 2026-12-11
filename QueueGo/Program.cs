@@ -1,3 +1,4 @@
+using QueueGo.BLL.DependencyInjection;
 namespace QueueGo
 {
     public class Program
@@ -5,6 +6,11 @@ namespace QueueGo
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+
+
+            builder.Services.AddQueueGoBusinessLogic(
+                builder.Configuration.GetConnectionString("DefaultConnection")!);
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
@@ -18,6 +24,8 @@ namespace QueueGo
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
+
+
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();

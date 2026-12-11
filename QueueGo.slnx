@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="QueueGo.BLL/QueueGo.BLL.csproj" Id="0852fabb-bb89-483d-86cb-10244f88563f" />
+  <Project Path="QueueGo.DAL/QueueGo.DAL.csproj" Id="755ae602-857e-461d-a070-56eaccbcdecb" />
   <Project Path="QueueGo/QueueGo.csproj" />
 </Solution>

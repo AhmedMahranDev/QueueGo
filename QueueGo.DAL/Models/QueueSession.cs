@@ -1,6 +1,6 @@
-﻿using System.Net.Sockets;
+using System.Net.Sockets;
 
-namespace QueueGo.Models
+namespace QueueGo.DAL.Models
 {
     public class QueueSession
     {

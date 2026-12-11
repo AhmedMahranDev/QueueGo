@@ -1,4 +1,4 @@
-﻿namespace QueueGo.Models
+namespace QueueGo.DAL.Models
 {
     public class Ticket
     {
