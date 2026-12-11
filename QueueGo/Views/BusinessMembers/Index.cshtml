@@ -1,0 +1,103 @@
+@model IEnumerable<QueueGo.DAL.Models.BusinessMember>
+
+@{
+    ViewData["Title"] = "Business Members";
+    var businessId = ViewBag.BusinessId;
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Business Members</h2>
+
+        <a asp-controller="BusinessMembers"
+           asp-action="Add"
+           asp-route-businessId="@businessId"
+           class="btn btn-primary">
+            Add Member
+        </a>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No business members found.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>User ID</th>
+                        <th>Business ID</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var member in Model)
+                    {
+                        <tr>
+                            <td>@member.UserId</td>
+                            <td>@member.BusinessId</td>
+
+                            <td>
+                                <form asp-controller="BusinessMembers"
+                                      asp-action="Remove"
+                                      method="post"
+                                      onsubmit="return confirm('Remove this member?');">
+
+                                    <input type="hidden"
+                                           name="BusinessId"
+                                           value="@member.BusinessId" />
+
+                                    <input type="hidden"
+                                           name="UserId"
+                                           value="@member.UserId" />
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm">
+                                        Remove
+                                    </button>
+
+                                </form>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+    <a asp-controller="Business"
+       asp-action="Details"
+       asp-route-id="@businessId"
+       class="btn btn-secondary">
+        Back to Business
+    </a>
+
+</div>

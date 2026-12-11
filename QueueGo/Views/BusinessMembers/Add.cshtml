@@ -1,0 +1,72 @@
+@model QueueGo.ViewModels.BusinessMemberViewModel
+
+@{
+    ViewData["Title"] = "Add Business Member";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Add Business Member</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="alert alert-info">
+                        Enter the ID of the registered user
+                        you want to add to your business.
+                    </div>
+
+                    <form asp-controller="BusinessMembers"
+                          asp-action="Add"
+                          method="post">
+
+                        <input type="hidden" asp-for="BusinessId" />
+
+                        <div asp-validation-summary="All"
+                             class="text-danger"></div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="UserId"
+                                   class="form-label"></label>
+
+                            <input asp-for="UserId"
+                                   class="form-control"
+                                   min="1"
+                                   placeholder="Enter user ID" />
+
+                            <span asp-validation-for="UserId"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Add Member
+                        </button>
+
+                        <a asp-controller="BusinessMembers"
+                           asp-action="Index"
+                           asp-route-businessId="@Model.BusinessId"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

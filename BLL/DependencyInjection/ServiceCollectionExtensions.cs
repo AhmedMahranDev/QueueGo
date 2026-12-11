@@ -13,6 +13,9 @@ public static class ServiceCollectionExtensions
     {
         services.AddQueueGoDataAccess(connectionString);
 
+ feature/business-management
+        services.AddBusinessManagement();
+
         // Repositories
         services.AddScoped<IUserRoleRepository, UserRoleRepository>();
         services.AddScoped<IReviewRepository, ReviewRepository>();
@@ -20,6 +23,7 @@ public static class ServiceCollectionExtensions
         // Services
         services.AddScoped<IUserRoleService, UserRoleService>();
         services.AddScoped<IReviewService, ReviewService>();
+ main
 
         return services;
     }

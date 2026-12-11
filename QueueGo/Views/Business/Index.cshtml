@@ -1,0 +1,68 @@
+@model IEnumerable<QueueGo.DAL.Models.Business>
+
+@{
+    ViewData["Title"] = "Businesses";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Explore Businesses</h2>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No approved businesses are available yet.
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+
+            @foreach (var business in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                @business.Name
+                            </h5>
+
+                            <span class="badge bg-primary mb-3">
+                                @business.BusinessType
+                            </span>
+
+                            <p class="card-text">
+                                @business.Description
+                            </p>
+
+                            <span class="badge bg-success">
+                                Approved
+                            </span>
+
+                        </div>
+
+                        <div class="card-footer bg-white">
+
+                            <a asp-controller="Business"
+                               asp-action="Details"
+                               asp-route-id="@business.BusinessId"
+                               class="btn btn-outline-primary w-100">
+                                View Details
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
