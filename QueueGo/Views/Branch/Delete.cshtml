@@ -1,0 +1,16 @@
+@model QueueGo.BLL.DTOs.BranchDto
+@{
+    ViewData["Title"] = "Delete branch";
+}
+
+<h1>Delete branch</h1>
+
+<div class="alert alert-warning">
+    Delete <strong>@Model.Name</strong>? A branch that still has services cannot be deleted.
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.BranchId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-link" asp-action="Index" asp-route-businessId="@Model.BusinessId">Cancel</a>
+</form>
