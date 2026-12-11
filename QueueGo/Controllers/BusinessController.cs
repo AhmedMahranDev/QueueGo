@@ -98,38 +98,119 @@ namespace QueueGo.Controllers
 
         [HttpGet]
         [Authorize]
-        public IActionResult Edit(int id)
+        public async Task<IActionResult> Edit(int id)
         {
-            return StatusCode(503,
-                "Ownership verification is not finalized.");
+            var userId = GetCurrentUserId();
+            if (userId == null)
+                return Unauthorized();
+
+            try
+            {
+                var business = await _businessService.GetOwnedBusinessAsync(id, userId.Value);
+                if (business == null)
+                    return NotFound();
+
+                return View(new BusinessViewModel
+                {
+                    BusinessId = business.BusinessId,
+                    Name = business.Name,
+                    Description = business.Description,
+                    BusinessType = business.BusinessType
+                });
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Forbid();
+            }
         }
 
         [HttpPost]
         [Authorize]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit(
+        public async Task<IActionResult> Edit(
             int id, BusinessViewModel model)
         {
-            return StatusCode(503,
-                "Ownership verification is not finalized.");
+            if (id != model.BusinessId)
+                return BadRequest();
+
+            var userId = GetCurrentUserId();
+            if (userId == null)
+                return Unauthorized();
+
+            if (!ModelState.IsValid)
+                return View(model);
+
+            try
+            {
+                await _businessService.UpdateAsync(
+                    id, model.Name, model.Description, model.BusinessType, userId.Value);
+                TempData["Success"] = "Business updated successfully.";
+                return RedirectToAction(nameof(Details), new { id });
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Forbid();
+            }
+            catch (ArgumentException ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return View(model);
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.Message);
+                return View(model);
+            }
         }
 
         [HttpGet]
         [Authorize]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            return StatusCode(503,
-                "Business deletion is not enabled yet.");
+            var userId = GetCurrentUserId();
+            if (userId == null)
+                return Unauthorized();
+
+            try
+            {
+                var business = await _businessService.GetOwnedBusinessAsync(id, userId.Value);
+                return business == null ? NotFound() : View(business);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Forbid();
+            }
         }
 
         [HttpPost]
         [Authorize]
         [ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public IActionResult DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            return StatusCode(503,
-                "Business deletion is not enabled yet.");
+            var userId = GetCurrentUserId();
+            if (userId == null)
+                return Unauthorized();
+
+            try
+            {
+                await _businessService.DeleteAsync(id, userId.Value);
+                TempData["Success"] = "Business deleted successfully.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Forbid();
+            }
+            catch (ArgumentException)
+            {
+                return NotFound();
+            }
+            catch (InvalidOperationException ex)
+            {
+                TempData["Error"] = ex.Message;
+                return RedirectToAction(nameof(Details), new { id });
+            }
         }
 
         [HttpGet]

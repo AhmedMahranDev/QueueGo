@@ -1,4 +1,5 @@
 using QueueGo.BLL.DependencyInjection;
+using Microsoft.AspNetCore.Authentication.Cookies;
 namespace QueueGo
 {
     public class Program
@@ -9,8 +10,30 @@ namespace QueueGo
 
 
 
-            builder.Services.AddQueueGoBusinessLogic(
-                builder.Configuration.GetConnectionString("DefaultConnection")!);
+            var demoMode = builder.Configuration.GetValue<bool>("DemoMode:Enabled");
+            if (demoMode)
+            {
+                builder.Services.AddQueueGoDemoMode();
+                builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+                    .AddCookie(options =>
+                    {
+                        options.LoginPath = "/Account/Login";
+                        options.AccessDeniedPath = "/Account/AccessDenied";
+                    });
+            }
+            else
+            {
+                var connectionString = builder.Configuration
+                    .GetConnectionString("DefaultConnection");
+
+                if (string.IsNullOrWhiteSpace(connectionString))
+                {
+                    throw new InvalidOperationException(
+                        "The DefaultConnection connection string is required.");
+                }
+
+                builder.Services.AddQueueGoBusinessLogic(connectionString);
+            }
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
@@ -32,6 +55,10 @@ namespace QueueGo
 
             app.UseRouting();
 
+            if (demoMode)
+            {
+                app.UseAuthentication();
+            }
             app.UseAuthorization();
 
             app.MapControllerRoute(

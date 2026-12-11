@@ -133,9 +133,6 @@ namespace QueueGo.BLL.Services
                     "Business must be approved.");
             }
 
-            // Fail closed until ownership can be proven reliably.
-            throw new UnauthorizedAccessException(
-                "Ownership verification is not finalized.");
         }
     }
 }

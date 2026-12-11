@@ -20,6 +20,8 @@
                           asp-route-id="@Model.BusinessId"
                           method="post">
 
+                        @Html.AntiForgeryToken()
+
                         <input type="hidden" asp-for="BusinessId" />
 
                         <div asp-validation-summary="ModelOnly"

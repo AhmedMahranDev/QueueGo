@@ -1,5 +1,3 @@
-using System.Net.Sockets;
-
 namespace QueueGo.DAL.Models
 {
     public class QueueSession

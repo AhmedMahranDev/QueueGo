@@ -1,68 +1,21 @@
 @model IEnumerable<QueueGo.DAL.Models.Business>
+@{ ViewData["Title"] = "Explore businesses"; }
 
-@{
-    ViewData["Title"] = "Businesses";
-}
-
-<div class="container mt-4">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Explore Businesses</h2>
-    </div>
-
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            No approved businesses are available yet.
-        </div>
-    }
-    else
-    {
-        <div class="row g-3">
-
+<section class="page-shell">
+    <div class="container">
+        <div class="page-heading row align-items-end g-3 mb-5"><div class="col-lg-7"><div class="eyebrow">Discover with confidence</div><h1 class="section-title mt-2 mb-2">Explore businesses</h1><p class="section-copy m-0">Find a service, check the queue, and make your next visit feel more predictable.</p></div><div class="col-lg-5 text-lg-end"><span class="result-count">@Model.Count() businesses available</span></div></div>
+        @if (!Model.Any())
+        {
+            <div class="surface-card empty-state"><div class="empty-icon">⌂</div><h2>No businesses yet</h2><p>Approved businesses will appear here when they are ready to welcome visitors.</p></div>
+        }
+        else
+        {
+            <div class="row g-4">
             @foreach (var business in Model)
             {
-                <div class="col-md-6 col-lg-4">
-
-                    <div class="card shadow-sm h-100">
-
-                        <div class="card-body">
-
-                            <h5 class="card-title">
-                                @business.Name
-                            </h5>
-
-                            <span class="badge bg-primary mb-3">
-                                @business.BusinessType
-                            </span>
-
-                            <p class="card-text">
-                                @business.Description
-                            </p>
-
-                            <span class="badge bg-success">
-                                Approved
-                            </span>
-
-                        </div>
-
-                        <div class="card-footer bg-white">
-
-                            <a asp-controller="Business"
-                               asp-action="Details"
-                               asp-route-id="@business.BusinessId"
-                               class="btn btn-outline-primary w-100">
-                                View Details
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
+                <div class="col-md-6 col-lg-4"><article class="business-card surface-card h-100"><div class="business-art"><span class="business-initial">@business.Name.Substring(0, 1)</span><span class="status-badge status-open">Available</span></div><div class="p-4"><div class="business-category">@business.BusinessType</div><h2 class="business-name">@business.Name</h2><p class="business-description">@business.Description</p><div class="business-meta"><span>⌖ 1 branch</span><span>◷ View queue</span></div><a class="btn btn-outline-primary w-100 mt-4" asp-action="Details" asp-route-id="@business.BusinessId">View business <span aria-hidden="true">→</span></a></div></article></div>
             }
-
-        </div>
-    }
-
-</div>
+            </div>
+        }
+    </div>
+</section>

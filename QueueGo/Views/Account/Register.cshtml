@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Create your account";
+}
+
+<div class="auth-page">
+    <div class="container">
+        <div class="auth-card auth-card-wide surface-card">
+            <div class="auth-brand"><span class="brand-mark">Queue<span class="brand-accent">Go</span></span></div>
+            <div class="eyebrow mt-4">Join QueueGo</div>
+            <h1 class="auth-title">Create your account</h1>
+            <p class="auth-intro">Start building a more effortless queue experience today.</p>
+            <form class="mt-4" asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="mb-3"><label class="form-label" for="fullName">Full name</label><input class="form-control" id="fullName" name="FullName" type="text" placeholder="Your full name" required /></div>
+                <div class="mb-3"><label class="form-label" for="registerEmail">Email address</label><input class="form-control" id="registerEmail" name="Email" type="email" placeholder="you@example.com" required /></div>
+                <div class="row"><div class="col-md-6 mb-3"><label class="form-label" for="registerPassword">Password</label><input class="form-control" id="registerPassword" name="Password" type="password" placeholder="Create a password" required /></div><div class="col-md-6 mb-3"><label class="form-label" for="confirmPassword">Confirm password</label><input class="form-control" id="confirmPassword" name="ConfirmPassword" type="password" placeholder="Repeat your password" required /></div></div>
+                <button class="btn btn-primary w-100 mt-2" type="submit">Create account</button>
+            </form>
+            <p class="auth-switch">Already have an account? <a asp-action="Login">Log in</a></p>
+            <p class="auth-note">This creates a temporary in-memory demo customer account.</p>
+        </div>
+    </div>
+</div>

@@ -1,44 +1,60 @@
-﻿<!DOCTYPE html>
+@{
+    var demoMode = Context.RequestServices.GetRequiredService<IConfiguration>().GetValue<bool>("DemoMode:Enabled");
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - QueueGo</title>
+    <title>@ViewData["Title"] · QueueGo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/QueueGo.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">QueueGo</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand brand-mark" asp-controller="Home" asp-action="Index">
+                    <span>Queue<span class="brand-accent">Go</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto gap-lg-2">
+                        <li class="nav-item"><a class="nav-link @(controller == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link @(controller == "Business" ? "active" : "")" asp-controller="Business" asp-action="Index">Businesses</a></li>
+                        <li class="nav-item"><a class="nav-link @(controller == "QueueSessions" ? "active" : "")" asp-controller="QueueSessions" asp-action="Index">Queue Sessions</a></li>
                     </ul>
+                    <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+                        <a class="btn btn-link nav-action" asp-controller="Account" asp-action="Login">Login</a>
+                        <a class="btn btn-primary px-4" asp-controller="Account" asp-action="Register">Get started <span aria-hidden="true">↗</span></a>
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
+    <main>
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
         <div class="container">
-            &copy; 2026 - QueueGo - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <div class="row gy-4 align-items-center">
+                <div class="col-md-6">
+                    <a class="brand-mark text-white" asp-controller="Home" asp-action="Index"><span>Queue<span class="brand-accent">Go</span></span></a>
+                    <p class="footer-copy mt-3 mb-0">Making every minute in line a little more manageable.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a class="footer-link" asp-controller="Business" asp-action="Index">Explore businesses</a>
+                    <a class="footer-link ms-4" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    <p class="footer-copy mt-3 mb-0">© 2026 QueueGo. Built for better queues.</p>
+                </div>
+            </div>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

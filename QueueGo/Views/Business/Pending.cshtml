@@ -67,6 +67,8 @@
                                           asp-route-id="@business.BusinessId"
                                           method="post">
 
+                                        @Html.AntiForgeryToken()
+
                                         <button type="submit"
                                                 class="btn btn-success btn-sm">
                                             Approve
@@ -79,6 +81,8 @@
                                           asp-route-id="@business.BusinessId"
                                           method="post"
                                           onsubmit="return confirm('Reject this business?');">
+
+                                        @Html.AntiForgeryToken()
 
                                         <button type="submit"
                                                 class="btn btn-danger btn-sm">

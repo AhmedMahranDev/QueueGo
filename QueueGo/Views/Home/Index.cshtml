@@ -1,8 +1,52 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Know the queue before you go";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero-section">
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="eyebrow hero-eyebrow">A smarter way to wait</div>
+                <h1 class="hero-title">Know the queue<br /><span>before you go.</span></h1>
+                <p class="hero-lead">QueueGo helps people spend less time standing in line and gives businesses a clearer, calmer way to manage every visitor.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a class="btn btn-primary btn-lg" asp-controller="Business" asp-action="Index">Explore businesses <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn-light btn-lg hero-secondary" asp-controller="Account" asp-action="Register">Get started</a>
+                </div>
+                <div class="hero-proof mt-5"><span class="proof-dot"></span><span>Simple for visitors. Powerful for businesses.</span></div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-visual">
+                    <div class="visual-glow"></div>
+                    <div class="queue-preview surface-card">
+                        <div class="d-flex justify-content-between align-items-start mb-4"><div><div class="small text-muted">CURRENT QUEUE</div><h3 class="mb-0 mt-1">General Consultation</h3></div><span class="status-badge status-open">Open now</span></div>
+                        <div class="queue-number">03</div>
+                        <div class="text-muted">people waiting ahead of you</div>
+                        <div class="queue-progress mt-4"><span></span></div>
+                        <div class="d-flex justify-content-between small text-muted mt-2"><span>Estimated wait</span><strong class="text-dark">15 min</strong></div>
+                        <div class="preview-location mt-4"><span class="location-pin">⌖</span><span>QueueGo Health Clinic<br /><small>Main Clinic Branch</small></span></div>
+                    </div>
+                    <div class="floating-ticket"><span class="ticket-icon">#</span><div><strong>Your digital ticket</strong><small>Ready when you are</small></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-block bg-white">
+    <div class="container">
+        <div class="text-center intro-wrap"><div class="eyebrow">Everything in one place</div><h2 class="section-title mt-2">A better queue experience<br />for everyone.</h2><p class="section-copy">From finding the right business to knowing exactly when it is your turn, QueueGo makes the wait feel effortless.</p></div>
+        <div class="row g-4 mt-4">
+            <div class="col-md-6 col-lg-3"><div class="feature-card"><div class="feature-icon icon-purple">⌁</div><h3>Smart Queue Management</h3><p>Keep queues organized and operations running smoothly with simple, focused tools.</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="feature-card"><div class="feature-icon icon-blue">◉</div><h3>Real-Time Visibility</h3><p>See live queue status and make informed decisions before you arrive.</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="feature-card"><div class="feature-icon icon-green">#</div><h3>Digital Tickets</h3><p>Take your place in line digitally and get on with your day while you wait.</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="feature-card"><div class="feature-icon icon-orange">▦</div><h3>Business Management</h3><p>Give your team a clear view of demand, visitors, and service flow.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="section-block how-section">
+    <div class="container"><div class="row align-items-center g-5"><div class="col-lg-5"><div class="eyebrow">How QueueGo works</div><h2 class="section-title mt-2">Your time matters.<br />We help you keep it.</h2><p class="section-copy mt-3">A few simple steps turn a traditional wait into a more predictable experience.</p><a class="text-link mt-3 d-inline-block" asp-controller="Business" asp-action="Index">Find a business <span>→</span></a></div><div class="col-lg-7"><div class="steps-list"><div class="step-item"><span class="step-number">01</span><div><h3>Find your destination</h3><p>Explore businesses and services available near you.</p></div></div><div class="step-item"><span class="step-number">02</span><div><h3>See the live queue</h3><p>Check wait times and session details before making the trip.</p></div></div><div class="step-item"><span class="step-number">03</span><div><h3>Make your move</h3><p>Arrive with confidence and enjoy a smoother experience.</p></div></div></div></div></div></div>
+</section>
+
+<section class="cta-section"><div class="container"><div class="cta-panel"><div><div class="eyebrow text-white-50">Ready when you are</div><h2>Make waiting work<br />better for you.</h2></div><a class="btn btn-light btn-lg" asp-controller="Business" asp-action="Index">Explore QueueGo <span aria-hidden="true">↗</span></a></div></div></section>

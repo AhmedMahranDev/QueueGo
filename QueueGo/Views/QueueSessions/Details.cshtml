@@ -2,18 +2,10 @@
 @{
     ViewData["Title"] = $"Queue - {Model.ServiceName}";
     var isOpen = Model.Status == "Open";
+    var demoMode = Context.RequestServices.GetRequiredService<IConfiguration>().GetValue<bool>("DemoMode:Enabled");
 }
 
-<partial name="_QueueMessages" />
-
-<div class="d-flex justify-content-between align-items-start mb-3">
-    <div>
-        <h1 class="h3 mb-1">@Model.ServiceName</h1>
-        <div class="text-muted">@Model.BusinessName - @Model.BranchName</div>
-        <div class="text-muted">@Model.SessionDate.ToString("yyyy-MM-dd") from @Model.StartTime.ToString(@"hh\:mm")@(Model.EndTime.HasValue ? " to " + Model.EndTime.Value.ToString(@"hh\:mm") : "")</div>
-    </div>
-    <span class="badge fs-6 @(isOpen ? "bg-success" : "bg-secondary")">@Model.Status</span>
-</div>
+<section class="page-shell pt-4"><div class="container"><a class="back-link" asp-action="Index">← Back to queue sessions</a><partial name="_QueueMessages" /><div class="session-detail surface-card mt-4"><div class="session-detail-head"><div><div class="eyebrow text-white-50">@Model.BusinessName</div><h1>@Model.ServiceName</h1><div class="session-head-meta">⌖ @Model.BranchName &nbsp; · &nbsp; @Model.SessionDate.ToString("dd MMM yyyy") &nbsp; · &nbsp; Starts @Model.StartTime.ToString(@"hh\:mm")</div></div><span class="status-badge @(isOpen ? "status-open" : "status-closed")">@Model.Status</span></div><div class="p-4 p-lg-5">
 
 <div class="row g-3 mb-4">
     <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">Waiting</div><div class="h3 mb-0">@Model.WaitingCount</div></div></div></div>
@@ -22,7 +14,7 @@
     <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">Now</div><div class="h3 mb-0">@(Model.CurrentTicket is null ? "-" : $"#{Model.CurrentTicket.TicketNumber}")</div></div></div></div>
 </div>
 
-@if (isOpen)
+@if (isOpen && !demoMode)
 {
     <div class="row g-3 mb-4">
         <div class="col-md-6">
@@ -48,8 +40,14 @@
         </div>
     </div>
 }
+else if (isOpen && demoMode)
+{
+    <div class="alert alert-info mb-4">
+        <strong>Demo Mode:</strong> Queue actions are shown as read-only examples. Joining, calling, closing, and ticket updates are unavailable; no data is persisted.
+    </div>
+}
 
-<h2 class="h5">Tickets</h2>
+<div class="session-tickets"><h2 class="h5">Current queue</h2>
 @if (!Model.Tickets.Any())
 {
     <p class="text-muted">No tickets yet.</p>
@@ -70,11 +68,26 @@ else
                 _ => "bg-secondary"
             };
             <tr>
-                <td><a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">#@t.TicketNumber</a></td>
+                <td>
+                    @if (demoMode)
+                    {
+                        <span>#@t.TicketNumber</span>
+                    }
+                    else
+                    {
+                        <a asp-controller="Tickets" asp-action="Details" asp-route-id="@t.TicketId">#@t.TicketNumber</a>
+                    }
+                </td>
                 <td>@t.UserName</td>
                 <td><span class="badge @badge">@t.Status</span></td>
                 <td>@t.CreatedAt.ToString("HH:mm")</td>
                 <td class="text-end">
+                    @if (demoMode)
+                    {
+                        <span class="text-muted small">Read-only demo data</span>
+                    }
+                    else
+                    {
                     <form method="post" asp-controller="Tickets" class="d-inline">
                         <input type="hidden" name="id" value="@t.TicketId" />
                         <input type="hidden" name="sessionId" value="@Model.QueueSessionId" />
@@ -91,6 +104,7 @@ else
                             <button class="btn btn-sm btn-outline-danger" asp-action="Cancel">Cancel</button>
                         }
                     </form>
+                    }
                 </td>
             </tr>
         }
@@ -98,4 +112,4 @@ else
     </table>
 }
 
-<a class="btn btn-link" asp-action="Index">Back to sessions</a>
+<a class="btn btn-link" asp-action="Index">Back to sessions</a></div></div></div></div></section>

@@ -157,9 +157,14 @@ namespace QueueGo.BLL.Services
                 throw new ArgumentException("Business not found.");
             }
 
-            // Deletion requires checking dependent records.
-            throw new InvalidOperationException(
-                "Business deletion is not enabled yet.");
+            if (await _businessRepository.HasDependentDataAsync(businessId))
+            {
+                throw new InvalidOperationException(
+                    "This business has dependent branches or reviews and cannot be deleted.");
+            }
+
+            _businessRepository.Delete(business);
+            await _businessRepository.SaveChangesAsync();
         }
 
         public async Task ApproveAsync(

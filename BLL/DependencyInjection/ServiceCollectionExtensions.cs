@@ -1,4 +1,4 @@
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using QueueGo.BLL.Services;
 using QueueGo.DAL.DependencyInjection;
 using QueueGo.DAL.Repositories;
@@ -11,19 +11,24 @@ public static class ServiceCollectionExtensions
         this IServiceCollection services,
         string connectionString)
     {
+        // Database
         services.AddQueueGoDataAccess(connectionString);
 
- feature/business-management
+        // Business Management
         services.AddBusinessManagement();
 
-        // Repositories
+        // Catalog Management
+        services.AddCatalogManagement();
+
+        // Queue and Ticket
+        services.AddQueueTicketFeature();
+
+        // User Roles and Reviews
         services.AddScoped<IUserRoleRepository, UserRoleRepository>();
         services.AddScoped<IReviewRepository, ReviewRepository>();
 
-        // Services
         services.AddScoped<IUserRoleService, UserRoleService>();
         services.AddScoped<IReviewService, ReviewService>();
- main
 
         return services;
     }
