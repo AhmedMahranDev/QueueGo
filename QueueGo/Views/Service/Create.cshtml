@@ -1,0 +1,22 @@
+@model QueueGo.ViewModels.ServiceFormViewModel
+@{
+    ViewData["Title"] = "Add service";
+}
+
+<h1>Add service</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="BranchId" />
+            <partial name="_ServiceFields" model="Model" />
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a class="btn btn-link" asp-action="Index" asp-route-branchId="@Model.BranchId">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

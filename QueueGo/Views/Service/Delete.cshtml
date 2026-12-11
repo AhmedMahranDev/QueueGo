@@ -1,0 +1,16 @@
+@model QueueGo.BLL.DTOs.ServiceDto
+@{
+    ViewData["Title"] = "Delete service";
+}
+
+<h1>Delete service</h1>
+
+<div class="alert alert-warning">
+    Delete <strong>@Model.Name</strong>? A service with queue sessions cannot be deleted. Deactivate it instead.
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.ServiceId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-link" asp-action="Index" asp-route-branchId="@Model.BranchId">Cancel</a>
+</form>

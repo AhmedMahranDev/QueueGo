@@ -1,0 +1,51 @@
+@model QueueGo.ViewModels.ServiceListViewModel
+@{
+    ViewData["Title"] = "Services";
+}
+
+<h1>Services</h1>
+<p class="text-muted">
+    Branch: <strong>@Model.Branch.Name</strong>
+    (<a asp-controller="Branch" asp-action="Index" asp-route-businessId="@Model.Branch.BusinessId">All branches</a>)
+</p>
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<p><a class="btn btn-primary" asp-action="Create" asp-route-branchId="@Model.Branch.BranchId">Add service</a></p>
+
+@if (!Model.Services.Any())
+{
+    <p class="text-muted">This branch has no services yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Name</th><th>Average duration</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var service in Model.Services)
+                {
+                    <tr>
+                        <td>@service.Name</td>
+                        <td>@service.AverageDuration min</td>
+                        <td>@(service.IsActive ? "Active" : "Inactive")</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@service.ServiceId">Details</a>
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@service.ServiceId">Edit</a>
+                            <form class="d-inline" method="post" asp-action="@(service.IsActive ? "Deactivate" : "Activate")" asp-route-id="@service.ServiceId">
+                                <button type="submit" class="btn btn-sm btn-outline-warning">@(service.IsActive ? "Deactivate" : "Activate")</button>
+                            </form>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@service.ServiceId">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

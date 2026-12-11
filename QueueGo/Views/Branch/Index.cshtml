@@ -1,0 +1,44 @@
+@model QueueGo.ViewModels.BranchListViewModel
+@{
+    ViewData["Title"] = "Branches";
+}
+
+<h1>Branches</h1>
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<p><a class="btn btn-primary" asp-action="Create" asp-route-businessId="@Model.BusinessId">Add branch</a></p>
+
+@if (!Model.Branches.Any())
+{
+    <p class="text-muted">This business has no branches yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Name</th><th>Address</th><th>Phone</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var branch in Model.Branches)
+                {
+                    <tr>
+                        <td>@branch.Name</td>
+                        <td>@branch.Address</td>
+                        <td>@branch.PhoneNumber</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-primary" asp-controller="Service" asp-action="Index" asp-route-branchId="@branch.BranchId">Services</a>
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@branch.BranchId">Edit</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@branch.BranchId">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
