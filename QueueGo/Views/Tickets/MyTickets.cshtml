@@ -1,0 +1,35 @@
+@model List<QueueGo.BLL.DTOs.TicketDto>
+@{
+    ViewData["Title"] = "My Tickets";
+}
+
+<h1 class="h3 mb-3">My Tickets</h1>
+
+<form method="get" class="d-flex gap-2 mb-3" style="max-width:360px">
+    <input type="number" name="userId" min="1" value="@ViewBag.UserId" class="form-control" placeholder="User Id" required />
+    <button class="btn btn-primary" type="submit">Show</button>
+</form>
+
+@if (ViewBag.UserId is not null && !Model.Any())
+{
+    <p class="text-muted">No tickets found for this user.</p>
+}
+else if (Model.Any())
+{
+    <table class="table align-middle">
+        <thead><tr><th>#</th><th>Business</th><th>Service</th><th>Status</th><th>Issued (UTC)</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>#@t.TicketNumber</td>
+                <td>@t.BusinessName - @t.BranchName</td>
+                <td>@t.ServiceName</td>
+                <td>@t.Status</td>
+                <td>@t.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@t.TicketId">View</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
